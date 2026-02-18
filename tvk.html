@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Simple Async JS Example</title>
+</head>
+<body>
+  <h1>Simple Async JS Demo</h1>
+  <button id="run">Check User Age</button>
+  <div id="result"></div>
+
+  <script>
+    function getUser(callback) {
+      setTimeout(() => {
+        const user = { name: "srikanth", age: 20 };
+        callback(user);
+      }, 500);
+    }
+
+    function checkAge(user) {
+      return new Promise((resolve, reject) => {
+        if ("age" in user) {  
+          if (user.age >= 18) {
+            resolve("User is adult ✅");
+          } else {
+            reject("User is minor ❌");
+          }
+        } else {
+          reject("Age not found in user!");
+        }
+      });
+    }
+
+    async function run() {
+      const resultDiv = document.getElementById("result");
+
+      getUser(async (user) => {
+        resultDiv.innerHTML = `User: ${user.name}, Age: ${user.age} <br>`;
+
+        try {
+          const msg = await checkAge(user); 
+          resultDiv.innerHTML += msg;
+        } catch (err) {
+          resultDiv.innerHTML += err;
+        }
+      });
+    }
+
+    document.getElementById("run").addEventListener("click", run);
+  </script>
+</body>
+</html>
+
